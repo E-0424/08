@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今日の運勢占い - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main>
+    <h1>占い結果</h1>
+    {% if is_error %}
+    <p class="who">入力を確認してください</p>
+    {% else %}
+    <p class="who">{{ name }} さん（{{ birthday }} 生まれ）の今日の運勢</p>
+    {% endif %}
+    <div class="result rank{{ uranai_rank }}">
+      <p class="rank_label">運勢レベル</p>
+      <p class="rank_number">{{ uranai_rank }}<span> / 5</span></p>
+      <div class="meter"><div class="meter_bar"></div></div>
+    </div>
+    <h2>{{ uranai_message }}</h2>
+    <button type="button" onclick="window.history.back(); return false;">戻る</button>
+  </main>
+</body>
+</html>
