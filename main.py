@@ -33,6 +33,20 @@ def janken_play():
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
 
+    # 接待モード（チェックが入っているときだけ "on" が送られてくる。外れていると None）
+    is_settai = request.form.get("is_settai")
+    if is_settai:
+        # 後出し（未選択）でも、グーを出したことにする
+        if hand is None:
+            hand = "rock"
+        # プレイヤーの手に必ず負ける手をCPUに出させる
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+
     # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
