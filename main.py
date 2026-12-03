@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime # 日付を扱うためのライブラリ
 
 app = Flask(__name__)
 
@@ -99,9 +100,50 @@ def uranai_play():
     # <input type="date" id="birthday" name="birthday">（"2005-04-01" の形で届く）
     birthday = request.form.get("birthday", "")
 
+    # 入力不備のときの結果（占い結果は1）
+    uranai_rank = 1
+    uranai_message = "入力不備で占えませんでした"
+    is_error = True
+
+    # 名前が未入力なら占わない
+    if name:
+        try:
+            # 生年月日を yyyyMMdd 形式の数値にする
+            # （未入力や日付に変換できない形式のときは ValueError が発生する）
+            birth_date = datetime.strptime(birthday, "%Y-%m-%d")
+            birth_int = int(birth_date.strftime("%Y%m%d"))
+
+            # 現在日付を yyyyMMdd 形式の数値にする
+            today_int = int(datetime.now().strftime("%Y%m%d"))
+
+            # 占いの計算
+            results_table = [5, 1, 3, 2, 4]
+            diff = abs(today_int - birth_int)  # 減算結果の絶対値
+            index = (diff * len(name)) % 5     # 名前の文字数を掛けて5で割った余り
+            uranai_rank = results_table[index]  # 1〜5の数値が入る
+            is_error = False
+
+            # 5段階それぞれのメッセージ
+            if uranai_rank == 5:
+                uranai_message = "最高の一日になります！何事もうまくいくでしょう。"
+            elif uranai_rank == 4:
+                uranai_message = "良いことがありそうです。積極的に行動しましょう。"
+            elif uranai_rank == 3:
+                uranai_message = "平穏な一日です。いつも通りのペースを大切に。"
+            elif uranai_rank == 2:
+                uranai_message = "少し注意が必要な日です。忘れ物に気をつけましょう。"
+            else:
+                uranai_message = "今日は無理をせず、ゆっくり休むのが吉です。"
+        except ValueError:
+            # 生年月日が未入力、または日付に変換できなかった
+            pass
+
     return render_template('uranai_play.html',
                            name=name,
-                           birthday=birthday)
+                           birthday=birthday,
+                           uranai_rank=uranai_rank,
+                           uranai_message=uranai_message,
+                           is_error=is_error)
 
 
 if __name__ == '__main__':

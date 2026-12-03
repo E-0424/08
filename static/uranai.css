@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-size: 18pt;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+}
+
+/* 夜空のような背景 */
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to bottom, #1b1440, #4b2c6f 60%, #c86b85);
+  color: #2b2240;
+}
+
+main {
+  width: 640px;
+  padding: 2rem;
+  background: #fffaf0;
+  border-radius: 1.5rem;
+  box-shadow: 0 0 40px rgba(255, 220, 150, 0.4);
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #4b2c6f;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1rem;
+  margin: 1rem 0;
+}
+
+.lead {
+  font-size: 0.7rem;
+  color: #6b5a80;
+  margin-bottom: 1.5rem;
+}
+
+/* 入力フォーム */
+.form_row {
+  display: flex;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.form_row label {
+  width: 5em;
+  text-align: left;
+}
+
+.form_row input {
+  flex: 1;
+  font: inherit;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid #b9a5d6;
+  border-radius: 0.5rem;
+}
+
+button {
+  font: inherit;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 2rem;
+  background: #4b2c6f;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6d43a0;
+}
+
+/* 結果表示 */
+.who {
+  font-size: 0.75rem;
+  color: #6b5a80;
+}
+
+.result {
+  margin: 1rem auto;
+  padding: 1rem;
+  border-radius: 1rem;
+  color: #fff;
+}
+
+.rank_label {
+  font-size: 0.7rem;
+}
+
+.rank_number {
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.rank_number span {
+  font-size: 1rem;
+}
+
+/* 運勢メーター（レベルに応じて長さが変わる） */
+.meter {
+  height: 0.6rem;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.meter_bar {
+  height: 100%;
+  background: #fff;
+  border-radius: 1rem;
+}
+
+/* レベルごとの色とメーターの長さ */
+.rank5 { background: linear-gradient(135deg, #f7b733, #fc4a1a); }
+.rank4 { background: linear-gradient(135deg, #f28fb0, #e05297); }
+.rank3 { background: linear-gradient(135deg, #5fc3e4, #3a7bd5); }
+.rank2 { background: linear-gradient(135deg, #9bc5a3, #4c8a5e); }
+.rank1 { background: linear-gradient(135deg, #a3a3b8, #5d5d7a); }
+
+.rank5 .meter_bar { width: 100%; }
+.rank4 .meter_bar { width: 80%; }
+.rank3 .meter_bar { width: 60%; }
+.rank2 .meter_bar { width: 40%; }
+.rank1 .meter_bar { width: 20%; }
